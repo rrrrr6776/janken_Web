@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #2b1055;
+  color: #333;
+  padding: 1rem;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: #2b1055;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.8rem;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+  color: #444;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #7597de;
+}
+
+button {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background: #566d03;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.result-box {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 3px solid #ddd;
+}
+
+/* ランク別の枠線カラー */
+.result-box.rank-5 { border-color: #f1c40f; background: #fffdf0; }
+.result-box.rank-4 { border-color: #e67e22; }
+.result-box.rank-3 { border-color: #2ecc71; }
+.result-box.rank-2 { border-color: #3498db; }
+.result-box.rank-1 { border-color: #95a5a6; }
+
+.user-info {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.rank-number {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+}
+
+.rank-number span {
+  font-size: 2.2rem;
+  color: #5f2c82;
+}
+
+.message {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: bold;
+}
+
+.back-link {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.back-link a {
+  color: #5f2c82;
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
