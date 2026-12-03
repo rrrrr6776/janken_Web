@@ -93,8 +93,46 @@ def uranai():
 # 5. 占い結果表示画面
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    name = request.form.get("name", "")
-    return render_template('uranai_play.html', name=name, rank=5, message="テスト表示")
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "").strip()
+
+    messages = {
+        5: "最高の一日になります！何事もうまくいくでしょう。",
+        4: "良いことがありそうです。積極的に行動しましょう。",
+        3: "平穏な一日です。いつも通りのペースを大切に。",
+        2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+        1: "今日は無理をせず、ゆっくり休むのが吉です。"
+    }
+
+    # 入力不備チェック
+    if not name or not birthday_str:
+        return render_template('uranai_play.html',
+                               name=name if name else "ゲスト",
+                               rank="?",
+                               message="入力不備で占えませんでした")
+
+    # 日付形式チェックと数値化
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+    except ValueError:
+        return render_template('uranai_play.html',
+                               name=name,
+                               rank="?",
+                               message="入力不備で占えませんでした")
+
+    # 占い結果の計算式
+    results_table = [5, 1, 3, 2, 4]
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    uranai_rank = results_table[index]
+    result_message = messages[uranai_rank]
+
+    return render_template('uranai_play.html',
+                           name=name,
+                           rank=uranai_rank,
+                           message=result_message)
 
 
 if __name__ == '__main__':
